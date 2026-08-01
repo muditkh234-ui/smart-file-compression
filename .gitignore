@@ -1,0 +1,41 @@
+# Build output
+build/
+out/
+cmake-build-*/
+
+# CMake cache/generated files (in case of in-source builds)
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+Testing/
+Makefile
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+*.cmake
+!CMakeLists.txt
+
+# Compiled objects / binaries
+*.o
+*.obj
+*.exe
+*.out
+*.a
+*.lib
+*.dll
+*.so
+
+# IDE
+.vs/
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/c_cpp_properties.json
+*.user
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Sample compressed output from manual testing
+sample_files/*.huff
