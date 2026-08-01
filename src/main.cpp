@@ -1,11 +1,11 @@
 #include <iostream>
 
 #include "cli/ArgParser.h"
+#include "io/FileReader.h"
 
-// Milestone 2: real argument parsing, still no compression logic.
-// main() stays deliberately thin - it only translates a CliOptions into
-// console output for now. Later milestones replace the printouts below
-// with an actual call into HuffmanCompressor.
+// Milestone 3: real file reading added. Still no Huffman logic -
+// this just proves bytes can be read off disk correctly (any file type,
+// including empty files) before we build anything that processes them.
 int main(int argc, char* argv[]) {
     try {
         const cli::CliOptions options = cli::ArgParser::parse(argc, argv);
@@ -14,8 +14,11 @@ int main(int argc, char* argv[]) {
                    << (options.mode == cli::Mode::Compress ? "compress" : "decompress")
                    << "\n"
                    << "Input:  " << options.inputPath << "\n"
-                   << "Output: " << options.outputPath << "\n"
-                   << "(parsing OK - compression engine arrives in a later milestone)\n";
+                   << "Output: " << options.outputPath << "\n";
+
+        const std::vector<unsigned char> bytes = io::FileReader::readAll(options.inputPath);
+        std::cout << "Read " << bytes.size() << " byte(s) from " << options.inputPath << "\n"
+                   << "(FileReader OK - encoding/decoding arrives in later milestones)\n";
     } catch (const std::exception& e) {
         std::cerr << "Error: " << e.what() << "\n";
         return 1;
